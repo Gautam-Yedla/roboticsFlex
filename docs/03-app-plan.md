@@ -2,7 +2,7 @@
 
 Written 1 January 2027, revised the same day after review. **Status: approved by the project owner on 1 January 2027. Building has started with the engine.**
 
-**Proposed extension:** the [virtual workshop](05-virtual-workshop-plan.md) adds parts, wiring and code. If approved, it replaces the robot builder in phase 1b.
+**Approved additions:** the [virtual workshop](05-virtual-workshop-plan.md) adds parts, wiring and code, and replaces the robot builder in phase 1b. The [3D architecture](06-architecture-and-roadmap.md) replaces the technical choices below.
 
 Read first: [01-current-site.md](01-current-site.md) (what exists) and [02-improved-concept.md](02-improved-concept.md) (Reality Loop).
 

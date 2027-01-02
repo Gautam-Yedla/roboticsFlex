@@ -18,11 +18,21 @@
       "preLaunchTask": "RoboticsFlex: Dev Server (Vite)"
     },
     {
-      "name": "RoboticsFlex: Run & Debug Vitest",
+      "name": "RoboticsFlex: Debug All Tests (Vitest)",
       "type": "node",
       "request": "launch",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["test"],
+      "program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
+      "args": ["run"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    },
+    {
+      "name": "RoboticsFlex: Debug Current Test File (Vitest)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
+      "args": ["run", "${file}"],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen"

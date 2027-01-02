@@ -1,0 +1,103 @@
+.brain-screen { grid-column: 1 / -1; width: 100%; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.brain-screen h3, .brain-screen h4 { margin: 0; }
+.brain-screen h4 { font-size: 13px; }
+.brain-screen section.card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.brain-screen button { padding: 0 10px; font-size: 13px; }
+.brain-head, .brain-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.brain-row.spread { justify-content: space-between; }
+.brain-gap { flex: 1; }
+.brain-title { flex: 1 1 260px; }
+.brain-title h2 { margin: 0; font-size: 26px; }
+.brain-title p { margin: 2px 0 0; }
+.brain-mission { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.brain-screen .brain-mission select, .brain-screen .brain-row select { width: auto; }
+.brain-grid { display: grid; grid-template-columns: 230px minmax(0, 1fr) 280px 320px; gap: 12px; align-items: start; }
+.brain-left, .brain-mid, .brain-right-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.brain-list { display: flex; flex-direction: column; gap: 4px; }
+.brain-screen .brain-list button { text-align: left; }
+.brain-screen button.on { border: 2px solid var(--acc); background: var(--accsoft); }
+.brain-screen button.brain-group { width: 100%; display: flex; justify-content: space-between; margin-bottom: 4px; }
+.brain-stage { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 14px; padding: 8px; background: var(--card); }
+.brain-stage:fullscreen { height: 100vh; }
+.brain-canvas { height: 620px; overflow: auto; border-radius: 10px; background: #0f1b33 radial-gradient(#2a3a5c 1px, transparent 1px); background-size: 16px 16px; color: #fff; }
+.brain-stage:fullscreen .brain-canvas { height: auto; flex: 1; }
+.brain-canvas.pan { cursor: grab; touch-action: none; }
+.brain-canvas.delete button.brain-node { cursor: crosshair; }
+.brain-flow { display: flex; flex-direction: column; align-items: center; padding: 16px; min-width: min-content; }
+.brain-pair { display: grid; grid-template-columns: 180px 48px 180px; align-items: center; justify-items: stretch; }
+.brain-right { text-align: center; font-size: 12px; }
+.brain-down { position: relative; width: 2px; height: 20px; background: #cbd5e1; align-self: center; }
+.brain-down.col { margin-right: 228px; }
+.brain-legend { position: sticky; left: 8px; bottom: 8px; display: inline-flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0 8px 8px; padding: 6px 10px; border-radius: 10px; background: #1b2947; font-size: 12px; }
+.brain-legend li { display: flex; align-items: center; gap: 4px; }
+.brain-legend span { width: 10px; height: 10px; border-radius: 50%; }
+.brain-legend .observe { background: #14b8a6; }
+.brain-legend .think { background: #8b5cf6; }
+.brain-legend .decide { background: #f59e0b; }
+.brain-legend .act { background: #ef4444; }
+.brain-legend .learn { background: #a855f7; }
+.brain-down span { position: absolute; left: 8px; top: 2px; font-size: 12px; }
+.brain-rule { display: flex; flex-direction: column; align-items: flex-start; }
+.brain-rule .brain-down { align-self: flex-start; margin-left: 90px; }
+.brain-screen .brain-node { display: flex; flex-direction: column; gap: 2px; align-items: center; text-align: center; border-radius: 12px; border: 2px solid; padding: 8px; font-size: 13px; color: #111827; min-height: 44px; }
+.brain-node.start { background: #0f766e; border-color: #5eead4; color: #fff; padding: 6px 24px; font-weight: 700; }
+.brain-node.observe { background: #ccfbf1; border-color: #14b8a6; }
+.brain-node.think { background: #ede9fe; border-color: #8b5cf6; }
+.brain-screen .brain-node.decide { background: #fef3c7; border-color: #f59e0b; }
+.brain-screen .brain-node.act { background: #fee2e2; border-color: #ef4444; }
+.brain-node.learn { background: #f3e8ff; border-color: #a855f7; max-width: 300px; }
+.brain-screen .brain-node.on { outline: 3px solid #38bdf8; outline-offset: 2px; }
+.brain-screen .brain-node.live { box-shadow: 0 0 0 5px #22c55e; }
+.brain-node .now { font-weight: 800; text-decoration: underline; }
+.brain-again, .brain-hint { margin: 6px 0 0; font-size: 12px; }
+.brain-states { display: flex; flex-direction: column; gap: 12px; list-style: none; margin: 0; padding: 0; width: 100%; max-width: 460px; }
+.brain-states .brain-node { width: 100%; }
+.brain-states ul { margin: 4px 0 0; font-size: 12px; }
+.brain-chart { align-items: center; text-align: center; }
+.brain-chart > div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.brain-chart .pill, .brain-chart .box, .brain-chart .diamond { border: 2px solid var(--line); padding: 8px 14px; border-radius: 8px; max-width: 100%; }
+.brain-chart .pill { border-radius: 99px; }
+.brain-chart .diamond { border-color: #f59e0b; border-radius: 28px; }
+.brain-props { display: flex; flex-direction: column; gap: 8px; max-height: 720px; overflow: auto; }
+.brain-props > * { flex: none; }
+.brain-step { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+.brain-step .brain-row { grid-column: 1 / -1; }
+.brain-props p { margin: 0; }
+.brain-tag { align-self: flex-start; background: #fef3c7; color: #78350f; border-radius: 8px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+.brain-fields { display: flex; flex-direction: column; gap: 6px; }
+.brain-step { border: 1px solid var(--line); border-radius: 10px; padding: 6px; }
+.brain-preview { min-height: 0; height: 220px; overflow: hidden; border-radius: 10px; }
+.brain-preview > div { height: 220px; min-height: 0; }
+.brain-think { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; margin: 0; font-size: 13px; }
+.brain-think dt { font-weight: 700; }
+.brain-think dd { margin: 0; }
+.brain-bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; align-items: start; }
+.brain-timeline { display: flex; gap: 6px; overflow-x: auto; list-style: none; margin: 0; padding: 0 0 4px; }
+.brain-screen .brain-timeline button { display: flex; flex-direction: column; align-items: center; padding: 6px 10px; white-space: nowrap; }
+.brain-logs { list-style: none; margin: 0; padding: 8px; max-height: 240px; overflow: auto; border-radius: 10px; background: #0b2036; color: #e2e8f0; font: 12px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+.brain-checks { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.brain-checks li { padding: 3px 0; }
+.brain-checks li.ok { color: var(--ok); }
+.brain-checks li.bad { color: var(--bad); font-weight: 700; }
+.brain-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.brain-metrics > span { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; font-size: 12px; color: var(--mute); }
+.brain-metrics strong { font-size: 18px; color: var(--ink); }
+.brain-explain { margin: 0; }
+@media (max-width: 1500px) {
+  .brain-grid { grid-template-columns: 220px minmax(0, 1fr) 280px; }
+  .brain-right-col { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+}
+@media (max-width: 900px) {
+  .brain-grid { grid-template-columns: minmax(0, 1fr); }
+  .brain-mid { order: -1; }
+  .brain-canvas { height: 460px; }
+  .brain-pair { grid-template-columns: 130px 36px 130px; }
+  .brain-rule .brain-down { margin-left: 65px; }
+  .brain-down.col { margin-right: 166px; }
+  .brain-right-col { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
+}
+.brain-step > select:first-child { grid-column: 1 / -1; }
+@media (min-width: 901px) {
+  .brain-left > section:last-child { max-height: 360px; overflow: auto; }
+  .brain-left > section:last-child > * { flex: none; }
+}

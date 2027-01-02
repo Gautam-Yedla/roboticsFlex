@@ -1,8 +1,8 @@
 # RoboticsFlex — Real Application Architecture & Roadmap
 
-Written 1 January 2027. **Status: proposal, waiting for approval from the project owner and review from Claude.**
+Written 1 January 2027. **Status: approved (combined with [05-virtual-workshop-plan.md](05-virtual-workshop-plan.md)).**
 
-This plan upgrades the Phase 1a HTML/JS prototype (`app/`) into a production-ready **Web + Mobile 3D application** built with **React, TypeScript, Vite, Three.js, Rapier3D (deterministic), and Capacitor**.
+This plan upgrades the Phase 1a HTML/JS prototype (`app/`) into a production-ready **Web + Mobile 3D application** built with **React, TypeScript, Vite, Three.js, Rapier3D (deterministic), and Capacitor**, with the virtual workshop stages (W1–W5) integrated into the roadmap.
 
 ---
 
@@ -117,21 +117,23 @@ RoboticsFlex/
 - [ ] Build cross-browser 3D determinism test (50 scenes across Chrome, Firefox, WebKit).
 - **Done when:** Rapier3D runs in a Web Worker and produces identical run fingerprints across browsers.
 
-### Phase 1: Core 3D Reality Loop (Starters)
-- [ ] Port `kitchen`, `hospital`, and `library` starters to 3D with real Rapier3D tipping, sliding, and collisions.
-- [ ] Build Three.js viewport (`Viewport3D`) with smooth 60 fps interpolation, active rule highlighting, and 3D Belief Ghost.
-- [ ] Build Predict (3D tap-to-place pin + X/Y keyboard inputs + confirm) and Group Round.
-- [ ] Build all 3 Reality Checks (Slippery, Fit, Tip) feeding real values into the 3D scene.
-- **Done when:** All three starters fail and pass with real 3D physics, and Playwright tests pass at 360 px mobile width.
+### Phase 1: Core 3D Reality Loop + W1 Virtual Wiring
+- [x] Port `kitchen`, `hospital`, and `library` starters to 3D with real Rapier3D tipping, sliding, and collisions.
+- [x] Build Three.js viewport (`Viewport3D`) with smooth interpolation, active rule highlighting, and 3D Belief Ghost.
+- [x] Build **W1 Virtual Wiring** (`WiringPanel`, workshop starters `empty`, `halfWired`, `findTheFault`, live `checkWiring` on Switch on).
+- [x] Build Predict (3D tap-to-place pin + X/Y keyboard inputs + confirm) and Group Round.
+- [x] Build all 3 Reality Checks (Slippery, Fit, Tip) feeding real values into the 3D scene.
+- **Done when:** All three starters and W1 workshop starters pass/fail accurately in 3D, and Playwright tests pass at 360 px mobile width.
 
-### Phase 2: 3D Room & Robot Builders + Sharing
-- [ ] 3D Robot Builder (chassis, wheels, motors, battery, sensors, movable load with live CoM & tipping preview).
-- [ ] 3D Room Builder (walls, obstacles, surface patches, start, goal, walking people).
-- [ ] Local profiles (`rfapp-*`), `#` URL compact sharing, QR code, and JSON export/import.
-- **Done when:** A user builds a custom 3D robot & room on a phone, predicts, runs, fixes, and shares a working `#` link.
+### Phase 2: Virtual Workshop (W2–W4), 3D Builders & Sharing
+- [ ] **W2 Chip & Code:** Rule cards become visible code on the virtual chip.
+- [ ] **W3 Parts & Assembly:** Choose and place workshop parts from scratch.
+- [x] **W4 Place Builder, Saving & Sharing:** 3D Place & Robot Builders (44 px touch buttons + 10 cm grid snap + Undo/Redo), local profiles (`rfapp-*`), and `#scene=` URL sharing (QR code pending).
+- **Done when:** A user builds & wires a custom 3D robot & room on a phone, predicts, runs, fixes, and shares a working `#` link.
 
-### Phase 3: Offline PWA & Home Testing
-- [ ] Service Worker caching app shell + Rapier3D `.wasm` for 100% offline launch.
+### Phase 3: Offline PWA, W5 & Home Testing
+- [x] Service Worker caching app shell + Rapier3D `.wasm` / worker assets (`dist/sw.js`).
+- [ ] **W5 Soldering & More Parts:** Soldering order/safety, extra sensors, motors, and batteries.
 - [ ] Parental consent & privacy review before testing with families across all 4 depth groups.
 - **Done when:** Works offline on an old laptop and low-cost Android phone; families complete the loop without help.
 

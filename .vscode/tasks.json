@@ -50,6 +50,33 @@
       },
       "group": "build",
       "problemMatcher": []
+    },
+    {
+      "label": "RoboticsFlex: Dev Server (LAN / Mobile)",
+      "type": "shell",
+      "command": "npx vite --host --port 4173",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": {
+          "regexp": "^([^\\s].*):(\\d+):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^__never_restarts__$",
+          "endsPattern": "Local:\\s+http://localhost:4173"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
     }
   ]
 }

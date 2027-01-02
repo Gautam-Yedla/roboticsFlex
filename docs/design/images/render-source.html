@@ -1,0 +1,70 @@
+<!doctype html><body style="margin:0;background:transparent"><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const q=new URLSearchParams(location.search), kind=q.get('kind'), W=+q.get('w'), H=+q.get('h');
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); r.setSize(W,H); r.setPixelRatio(1);
+r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; r.toneMapping=THREE.ACESFilmicToneMapping; document.body.appendChild(r.domElement);
+const s=new THREE.Scene(); s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture; s.environmentIntensity=0.55;
+const sun=new THREE.DirectionalLight(0xffffff,2.0); sun.position.set(-2,5,3); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5}); sun.shadow.radius=6; s.add(sun);
+s.add(new THREE.HemisphereLight(0xffffff,0x64748b,0.5));
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:0.5,metalness:0.1,...o});
+const add=(g,m,x,y,z,p=s)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o;};
+const box=(w,h,d,r_,m,x,y,z,p)=>add(new RoundedBoxGeometry(w,h,d,4,Math.min(r_,w/2.1,h/2.1,d/2.1)),m,x,y,z,p);
+const cyl=(rad,len,m,x,y,z,p,ax)=>{const o=add(new THREE.CylinderGeometry(rad,rad,len,40),m,x,y,z,p); if(ax==='z')o.rotation.x=Math.PI/2; if(ax==='x')o.rotation.z=Math.PI/2; return o;};
+// x = forward, y = up, z = right. Small chassis: 0.40 x 0.36, wheel radius 0.05.
+function robot(ghost){
+ const g=new THREE.Group(); const t=ghost?{transparent:true,opacity:0.34}:{};
+ const body=M(ghost?0x8b5cf6:0x243447,{roughness:0.35,metalness:0.4,...t}), dark=M(ghost?0x7c3aed:0x111827,{roughness:0.8,...t}), teal=M(0x14b8a6,{emissive:0x0d9488,emissiveIntensity:0.9,...t}), metal=M(0xcbd5e1,{metalness:0.85,roughness:0.25,...t});
+ box(0.40,0.085,0.28,0.025,body,0,0.09,0,g); box(0.34,0.012,0.24,0.004,M(ghost?0xa78bfa:0x334155,t),0,0.14,0,g);
+ for(const z of[-1,1]){ box(0.22,0.012,0.006,0.002,teal,0.02,0.09,z*0.142,g);
+   cyl(0.05,0.038,dark,0,0.05,z*0.165,g,'z'); cyl(0.027,0.042,metal,0,0.05,z*0.165,g,'z'); cyl(0.009,0.046,teal,0,0.05,z*0.165,g,'z');
+   for(let i=0;i<18;i++){const a=i/18*Math.PI*2; const tr=box(0.009,0.006,0.04,0.002,dark,Math.cos(a)*0.05,0.05+Math.sin(a)*0.05,z*0.165,g); tr.rotation.z=a+Math.PI/2;} }
+ for(const x of[-0.15,0.15]) add(new THREE.SphereGeometry(0.02,20,20),metal,x,0.02,0,g);
+ // distance sensor on the front
+ box(0.022,0.06,0.13,0.006,M(ghost?0xa78bfa:0x1d4ed8,t),0.205,0.125,0,g);
+ for(const z of[-0.032,0.032]){cyl(0.022,0.028,metal,0.228,0.125,z,g,'x'); cyl(0.015,0.031,dark,0.228,0.125,z,g,'x');}
+ return g;
+}
+function load(g){ box(0.2,0.25,0.2,0.012,M(0xf59e0b,{roughness:0.6}),-0.02,0.272,0,g); box(0.204,0.03,0.204,0.004,M(0xd97706),-0.02,0.35,0,g); }
+let cam;
+if(['battery','chip','driver','motor','sensor'].includes(kind)){
+ const g=new THREE.Group(); s.add(g); const dk=M(0x111827), mt=M(0xcbd5e1,{metalness:0.85,roughness:0.25});
+ if(kind==='battery'){ box(1.1,0.25,0.9,0.05,dk,0,0.12,0,g); for(let i=0;i<4;i++){const z=-0.33+i*0.22; cyl(0.1,0.9,M(0xf59e0b,{metalness:0.3}),0,0.3,z,g,'x'); cyl(0.04,0.06,mt,(i%2?-1:1)*0.47,0.3,z,g,'x');} }
+ if(kind==='chip'){ box(1.2,0.06,0.55,0.02,M(0x15803d),0,0.03,0,g); box(0.3,0.08,0.3,0.01,dk,0,0.1,0,g); box(0.18,0.12,0.22,0.01,mt,-0.56,0.11,0,g); for(let i=0;i<14;i++)for(const z of[-0.24,0.24]) box(0.045,0.1,0.045,0.005,M(0xfbbf24,{metalness:0.8}),-0.46+i*0.071,0.09,z,g); }
+ if(kind==='driver'){ box(0.9,0.06,0.8,0.02,M(0xb91c1c),0,0.03,0,g); box(0.34,0.14,0.34,0.02,dk,0,0.13,0,g); for(const x of[-0.38,0.38])for(const z of[-0.18,0.18]) box(0.12,0.16,0.28,0.02,M(0x2563eb),x,0.14,z,g); }
+ if(kind==='motor'){ box(0.75,0.42,0.36,0.08,M(0xfacc15),0,0.25,0,g); cyl(0.17,0.35,mt,-0.55,0.25,0,g,'x'); cyl(0.05,0.62,M(0xf1f5f9),0.22,0.25,0,g,'z'); }
+ if(kind==='sensor'){ box(1.0,0.5,0.08,0.02,M(0x1d4ed8),0,0.3,0,g); for(const x of[-0.24,0.24]){cyl(0.18,0.22,mt,x,0.32,0.13,g,'z'); cyl(0.13,0.24,dk,x,0.32,0.13,g,'z');} }
+ cam=new THREE.PerspectiveCamera(28,W/H,0.01,30); cam.position.set(1.4,1.7,2.3); cam.lookAt(0,0.15,0);
+} else if(kind==='robot'||kind==='chassis'){
+ const g=robot(false); s.add(g);
+ if(kind==='robot'){ // chip board and driver on the deck, with wires
+  box(0.1,0.012,0.07,0.003,M(0x15803d),-0.08,0.155,-0.04,g); box(0.035,0.012,0.035,0.002,M(0x0f172a),-0.08,0.167,-0.04,g);
+  box(0.075,0.012,0.065,0.003,M(0xb91c1c),0.045,0.155,0.045,g); box(0.035,0.02,0.035,0.002,M(0x1f2937),0.045,0.17,0.045,g);
+  [[0xef4444,[-0.05,0.17,-0.03],[0.03,0.17,0.03]],[0xfacc15,[-0.1,0.17,-0.01],[0.02,0.17,0.06]],[0x3b82f6,[-0.04,0.17,-0.06],[0.2,0.15,-0.03]],[0x22c55e,[-0.06,0.17,-0.07],[0.2,0.15,0.03]]].forEach(([c,a,b],i)=>{
+   const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),m=A.clone().lerp(B,0.5); m.y+=0.07+i*0.008;
+   add(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(A,m,B),40,0.0035,8),M(c),0,0,0,g);});
+ }
+ const pad=add(new THREE.CircleGeometry(0.75,80),new THREE.ShadowMaterial({opacity:0.22}),0,-0.001,0); pad.rotation.x=-Math.PI/2; pad.castShadow=false;
+ g.rotation.y=-0.65; cam=new THREE.PerspectiveCamera(26,W/H,0.01,20); cam.position.set(0.55,0.55,1.05); cam.lookAt(0,0.095,0);
+}else{ // kitchen, metres: place 5 x 4, centred
+ const X=x=>x-2.5, Z=y=>2-y;
+ const tile=document.createElement('canvas'); tile.width=tile.height=128; const c=tile.getContext('2d'); c.fillStyle='#e8edf3'; c.fillRect(0,0,128,128); c.strokeStyle='#c3cdd9'; c.lineWidth=3; c.strokeRect(0,0,128,128);
+ const tx=new THREE.CanvasTexture(tile); tx.wrapS=tx.wrapT=THREE.RepeatWrapping; tx.repeat.set(10,8); tx.colorSpace=THREE.SRGBColorSpace;
+ box(5,0.08,4,0.01,M(0xffffff,{map:tx,roughness:0.7}),0,-0.04,0);
+ for(const[w,d,x,z]of[[5.16,0.08,0,-2.04],[5.16,0.08,0,2.04],[0.08,4,-2.54,0],[0.08,4,2.54,0]]) box(w,0.22,d,0.015,M(0x94a3b8),x,0.11,z);
+ box(1.2,0.012,2,0.004,M(0x7dd3fc,{roughness:0.04,metalness:0.3,transparent:true,opacity:0.65}),X(3.4),0.006,Z(2));
+ for(let i=0;i<14;i++){const b=add(new THREE.SphereGeometry(0.02+((i*7)%5)*0.008,16,16),M(0xffffff,{roughness:0.05,transparent:true,opacity:0.75}),X(2.9+((i*37)%100)/100),0.02,Z(1.15+((i*53)%170)/100));}
+ const wood=M(0xb45309,{roughness:0.55}); box(0.8,0.07,1.6,0.02,wood,X(4.4),0.74,Z(2));
+ for(const a of[4.08,4.72])for(const b of[1.28,2.72]) cyl(0.03,0.72,M(0x334155,{metalness:0.7}),X(a),0.36,Z(b),s,'y');
+ const gr=add(new THREE.CylinderGeometry(0.2,0.2,0.014,48),M(0x22c55e,{emissive:0x16a34a,emissiveIntensity:0.35}),X(3.7),0.016,Z(2));
+ const g=robot(false); load(g); s.add(g);
+ if(kind==='kitchen'){ g.position.set(X(0.8),0,Z(2)); }
+ if(kind==='run'){ g.position.set(X(3.86),0,Z(2)); const gh=robot(true); gh.position.set(X(3.4),0,Z(2)); s.add(gh);
+   for(let i=0;i<6;i++) box(0.09,0.004,0.025,0.002,M(0xef4444),X(3.25+i*0.08),0.016,Z(2.165)), box(0.09,0.004,0.025,0.002,M(0xef4444),X(3.25+i*0.08),0.016,Z(1.835)); }
+ cam=new THREE.PerspectiveCamera(30,W/H,0.1,50); cam.position.set(-1.7,5.9,6.4); cam.lookAt(0.15,-0.15,0.1);
+ if(W/H<1.2){cam.position.multiplyScalar(1.3); cam.lookAt(0.15,-0.15,0.1);}
+}
+r.render(s,cam); window.done=true; window.info=JSON.stringify(r.info.render);
+</script></body>

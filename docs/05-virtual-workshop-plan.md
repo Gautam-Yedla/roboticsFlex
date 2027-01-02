@@ -1,6 +1,8 @@
 # The virtual workshop
 
-Written 1 January 2027. **Status: proposal, waiting for approval. Nothing here is built.** It extends the [app plan](03-app-plan.md).
+Written 1 January 2027. **Status: approved by the owner, and being built inside the new 3D app.** It extends the [app plan](03-app-plan.md). The [architecture](06-architecture-and-roadmap.md) describes the 3D app itself.
+
+**Progress:** the engine side of W1 (wiring) is built and tested. Its screens are not.
 
 **Owner's decision:** the whole process, from first part to finished robot, happens inside the app. Nobody buys or builds anything. A physical robot is a later decision (section 9).
 
@@ -36,7 +38,7 @@ This is what makes it more than a drawing tool. **The robot drives through the w
 | Connects a motor straight to the chip | The chip shuts down | "A motor needs more current than a chip pin can give" |
 | Connects the battery backwards | The power check stops it and shows what would burn | "Plus and minus are swapped" |
 | Chooses a battery that is too weak | The chip restarts when the motors start | "The motors pulled the voltage too low" |
-| Gives a sensor too much voltage | The sensor stops working until it is replaced | "This sensor works at 3.3 V; you gave it 6 V" |
+| Gives a sensor too much voltage | The sensor stops working until it is replaced | "This sensor takes 5 V at most; you gave it 6 V" |
 | Leaves a poor solder joint | The part cuts out from time to time | "This joint is loose" |
 
 The app keeps its promise of **one main cause, with numbers and a link to the fix.** It now covers wiring as well as driving.
@@ -56,7 +58,7 @@ Start small, and add parts as data, as with places.
 | Body | Small, medium | Size, weight, mounting points |
 
 - Parts are **generic but realistic**. Each value comes from a named datasheet, or is clearly marked as our own choice.
-- **Our current robots are too heavy for these parts** (7.5 kg or more, without a load). The workshop needs smaller robots and smaller places to match. The three existing starters stay as they are.
+- **Our current robots are too heavy for these parts** (7.5 kg or more, without a load). The workshop needs smaller robots and smaller places to match. The three existing starters stay as they are, apart from small changes needed for 3D.
 
 ## 4. How deep the electronics go
 
@@ -105,9 +107,19 @@ We join them: **the robot you wired yourself has to do a job in your own place, 
 | **W4. Place builder, saving and sharing** | The rest of phases 1b and 1c, with the whole robot in the file | A shared robot runs the same on another device |
 | **W5. Soldering and more parts** | Soldering practice, more sensors, motors and batteries | Agreed later |
 
+**How this joins the 3D roadmap** (owner's decision, 1 January 2027: wiring first):
+
+| 3D roadmap | Workshop stages added |
+|---|---|
+| Phase 1, core 3D loop | W1, as soon as a run can be shown in 3D |
+| Phase 2, builders and sharing | W2, then W3 in place of the robot builder, then W4 |
+| After phase 2 | W5 |
+
+The old `app/` folder stays until the new app does everything it does.
+
 **Start with W1.** It is the newest and riskiest part, and it shows quickly whether wiring is fun and clear on a phone.
 
-**Changes to the engine in W1:** each wheel is driven on its own, through the wiring; battery and motor limits affect speed; new causes are added for electrical faults. Existing scenes must keep giving exactly the same results.
+**Changes to the engine in W1:** each wheel is driven on its own, through the wiring; battery and motor limits affect speed; new causes are added for electrical faults. This was first built on the old engine without changing any existing result, then moved to the 3D engine, where results differ slightly.
 
 **Proposed split:** Claude builds the electrical model, part data, chip and code maker. Antigravity builds the workshop screens. The [engine contract](04-engine-contract.md) is extended and agreed first.
 

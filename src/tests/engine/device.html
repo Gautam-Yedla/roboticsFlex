@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboticsFlex device check</title>
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  code { overflow-wrap: anywhere; }
+</style>
+<h1>Device check</h1>
+<p id="status" role="status">Running 80 scenes…</p>
+<p>Fingerprint: <code id="fingerprint">–</code></p>
+<p id="time"></p>
+<script type="module">
+  import { runDeviceScenes } from './device-scenes.ts';
+  import { EXPECTED } from './device-expected.ts';
+
+  const show = (id, text) => { document.getElementById(id).textContent = text; };
+  try {
+    const started = performance.now();
+    const { combined } = await runDeviceScenes();
+    show('time', `Time: ${Math.round(performance.now() - started)} ms`);
+    show('fingerprint', combined);
+    show('status', combined === EXPECTED ? 'SAME: this device matches.' : 'DIFFERENT: this device does not match.');
+  } catch (error) {
+    show('status', `FAILED: ${error.message}`);
+  }
+</script>
+</html>
