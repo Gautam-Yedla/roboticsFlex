@@ -26,6 +26,8 @@ interface Props {
   warnings: Warning[];
   issues: Issue[];
   profileId: string;
+  /** Goes up when sync changes what is saved. */
+  savedVersion: number;
   banners: ReactNode;
   installResult: { ok: boolean; faults: Fault[] } | null;
   onChange: (next: Scene) => void;
@@ -71,7 +73,7 @@ export function RulesScreen(props: Props) {
   const events = useMemo(() => moments(frames), [shown]);
   const now = [...events].reverse().find((m) => m.frame <= frameAt) ?? null;
   const place = JSON.stringify(scene.place);
-  const runs = useMemo(() => loadRuns(props.profileId, place), [props.profileId, place, history]);
+  const runs = useMemo(() => loadRuns(props.profileId, place), [props.profileId, props.savedVersion, place, history]);
   const mission = missionOf(scene.place);
 
   useEffect(() => {

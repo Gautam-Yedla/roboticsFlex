@@ -1,7 +1,7 @@
 // Runs scenes away from the page, so the screen stays smooth.
 // Send a WorkerRequest. Receive { id, output } or { id, error }.
 
-import { initEngine, runScene } from './index';
+import { initEngine, runScene } from './run';
 import type { Catalogue, RunOutput, Scene } from './types';
 
 export interface WorkerRequest { id: number; scene: Scene; catalogue: Catalogue }

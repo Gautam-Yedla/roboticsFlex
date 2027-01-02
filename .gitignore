@@ -12,3 +12,4 @@ test-results/
 *.aab
 android/
 ios/
+server/data/

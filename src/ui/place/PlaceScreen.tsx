@@ -30,6 +30,8 @@ interface Props {
   /** Returns what is wrong with the text, or null if it was opened. */
   onLoadText: (text: string) => string | null;
   onOpenSaved: (scene: Scene) => void;
+  onRenameSaved: (id: string, title: string) => void;
+  onDeleteSaved: (id: string) => void;
   onCopyLink: () => Promise<string>;
   /** The robot on the Build step is missing a part, so it cannot be saved or shared. */
   unfinished: boolean;
@@ -175,12 +177,32 @@ export function PlaceScreen(props: Props) {
       {panel === 'load' && (
         <section className="card place-panel">
           <strong>{T.loadTitle}</strong>
-          <div className="row">
-            {props.saved.length === 0 && <span className="muted">{T.noSaved}</span>}
-            {props.saved.slice(0, 8).map((c) => (
-              <button key={c.id} type="button" onClick={() => { props.onOpenSaved(c.scene); setPanel(null); }}>{c.title}</button>
+          {props.saved.length === 0 && <span className="muted">{T.noSaved}</span>}
+          <ul className="place-saved">
+            {props.saved.map((c) => (
+              <li key={c.id}>
+                <button type="button" className="place-saved-open" onClick={() => { props.onOpenSaved(c.scene); setPanel(null); }}>{c.title}</button>
+                <button
+                  type="button"
+                  aria-label={T.renameSaved(c.title)}
+                  onClick={() => {
+                    const title = window.prompt(T.newName, c.title);
+                    if (title) props.onRenameSaved(c.id, title);
+                  }}
+                >
+                  {T.rename}
+                </button>
+                <button
+                  type="button"
+                  className="danger"
+                  aria-label={T.deleteSaved(c.title)}
+                  onClick={() => window.confirm(T.confirmDeleteSaved(c.title)) && props.onDeleteSaved(c.id)}
+                >
+                  {T.tools.delete}
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
           <label className="place-field">
             <span>{T.paste}</span>
             <textarea rows={3} className="mono" value={text} onChange={(e) => setText(e.target.value)} />

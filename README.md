@@ -10,6 +10,7 @@ An app for building a robot for your real world: describe a place, build a robot
 4. [Engine contract](docs/04-engine-contract.md): how the screens use the engine.
 5. [Virtual workshop plan](docs/05-virtual-workshop-plan.md): choose parts, assemble, wire, program and test a complete robot, all on screen. Approved.
 6. [Architecture and roadmap](docs/06-architecture-and-roadmap.md): the new 3D app for web and mobile.
+9. [Backend](docs/09-backend.md): accounts, cloud save, share codes and challenges.
 
 ## Check it
 
@@ -17,6 +18,7 @@ An app for building a robot for your real world: describe a place, build a robot
 
 - **First time only:** `npm install`.
 - **Open it:** `npm run dev`, then visit http://localhost:4173.
+- **Accounts and cloud save:** also run `npm run server` in a second terminal (needs Node 24).
 - **Run the tests:** `npm test`.
 
 **First version.** Needs Node.js and Python. From `app/`:

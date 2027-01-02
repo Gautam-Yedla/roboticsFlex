@@ -4,6 +4,8 @@ Written 1 January 2027. **Status: approved (combined with [05-virtual-workshop-p
 
 This plan upgrades the Phase 1a HTML/JS prototype (`app/`) into a production-ready **Web + Mobile 3D application** built with **React, TypeScript, Vite, Three.js, Rapier3D (deterministic), and Capacitor**, with the virtual workshop stages (W1–W5) integrated into the roadmap.
 
+**Changed 2 January 2027:** the app now has a server with accounts for adults and children, cloud save and short share links. See [09-backend.md](09-backend.md). Where this document says otherwise, that one wins.
+
 ---
 
 ## 1. Product Vision & Core Commitments

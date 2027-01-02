@@ -81,12 +81,38 @@ body {
   font-size: 14px;
 }
 
-.topbar-left,
+.topbar-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  order: 3;
+}
+
+.topbar-collapse {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  order: 2;
+}
+
 .topbar-right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+}
+
+.topbar-menu-btn {
+  display: none;
+  background: transparent;
+  color: var(--topink);
+  border: 1px solid #33496a;
+  min-height: 40px;
+  min-width: 40px;
+  border-radius: 10px;
 }
 
 .brand-wordmark {
@@ -161,6 +187,68 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    padding: 8px 14px;
+    gap: 8px;
+  }
+
+  .brand-wordmark {
+    font-size: 19px;
+    margin-right: 0;
+  }
+
+  .topbar-end {
+    order: 2;
+  }
+
+  .topbar-theme-btn,
+  .topbar-menu-btn {
+    min-height: 38px;
+    min-width: 38px;
+    padding: 0 10px;
+  }
+
+  .topbar-menu-btn {
+    display: inline-flex;
+  }
+
+  .topbar-collapse {
+    order: 3;
+    flex-basis: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #263751;
+  }
+
+  .topbar.menu-open .topbar-collapse {
+    display: flex;
+  }
+
+  .topbar-nav {
+    gap: 6px;
+  }
+
+  .topbar-right {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .topbar-control {
+    justify-content: space-between;
+  }
+
+  .topbar-control select {
+    flex: 1;
+    max-width: 65%;
+    min-height: 38px;
+  }
 }
 
 /* Desktop 7-step bar & Phone "n of 7" bar */

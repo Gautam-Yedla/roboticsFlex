@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { qrcode } from 'vite-plugin-qrcode';
 
 function offlineServiceWorkerPlugin(): Plugin {
   return {
@@ -11,7 +12,8 @@ function offlineServiceWorkerPlugin(): Plugin {
       const assetsDir = path.join(distDir, 'assets');
       if (!fs.existsSync(distDir)) return;
       const assetFiles = fs.existsSync(assetsDir)
-        ? fs.readdirSync(assetsDir).map((f) => `/assets/${f}`)
+        // The run- chunk is physics for places without Web Workers (tests); a browser uses the worker.
+        ? fs.readdirSync(assetsDir).filter((f) => !f.startsWith('run-')).map((f) => `/assets/${f}`)
         : [];
       const precacheUrls = ['/', '/index.html', '/manifest.webmanifest', ...assetFiles];
       const cacheName = `roboticsflex-${Date.now()}`;
@@ -35,6 +37,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  // Account data is private and changes: it is never cached.
+  if (url.pathname.startsWith('/api/')) return;
 
   if (event.request.mode === 'navigate' || url.pathname === '/' || url.pathname === '/index.html') {
     event.respondWith(
@@ -52,7 +56,8 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    // ignoreVary: asset names change with their content, and a server that varies by Origin would miss.
+    caches.match(event.request, { ignoreVary: true }).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((resp) => {
         if (resp.ok) {
@@ -70,8 +75,14 @@ self.addEventListener('fetch', (event) => {
   };
 }
 
+// The app and the API share one address, so the session cookie stays same-site. The Host header is
+// kept as the browser sent it, because the server compares it with the Origin header.
+const proxy = { '/api': { target: 'http://127.0.0.1:3001', changeOrigin: false } };
+
 export default defineConfig({
-  plugins: [react(), offlineServiceWorkerPlugin()],
+  plugins: [react(), qrcode(), offlineServiceWorkerPlugin()],
+  server: { proxy },
+  preview: { proxy },
   worker: {
     format: 'es',
   },

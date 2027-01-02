@@ -2,6 +2,16 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "RoboticsFlex: API Server",
+      "type": "shell",
+      "command": "npm run server",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
       "label": "RoboticsFlex: Dev Server (Vite)",
       "type": "shell",
       "command": "npm run dev",

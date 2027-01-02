@@ -1,0 +1,113 @@
+.dialog-back {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px 16px;
+  overflow-y: auto;
+  background: rgba(6, 12, 23, 0.6);
+}
+
+.dialog {
+  width: min(460px, 100%);
+  margin: auto 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.dialog h2,
+.dialog h3,
+.dialog p {
+  margin: 0;
+}
+
+.dialog h3 {
+  font-size: 15px;
+}
+
+.dialog form,
+.dialog section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.dialog label.dialog-check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dialog input,
+.dialog button {
+  min-height: 44px;
+}
+
+.dialog input[type='checkbox'] {
+  min-height: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.dialog-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dialog-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dialog-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.dialog-error {
+  color: var(--bad);
+}
+
+.topbar-account {
+  background: transparent;
+  color: var(--topink);
+  border: 1px solid #33496a;
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.topbar-nav button.topbar-account {
+  border: none;
+}

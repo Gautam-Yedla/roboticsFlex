@@ -29,6 +29,8 @@ interface Props {
   draft: Assembly | null;
   robotInfo: RobotInfo | null;
   profileId: string;
+  /** Goes up when sync changes what is saved. */
+  savedVersion: number;
   banners: ReactNode;
   onChange: (next: Scene, draft: Assembly | null) => void;
   onStartEmpty: () => void;
@@ -73,7 +75,7 @@ export function BuildScreen(props: Props) {
     document.addEventListener('fullscreenchange', onFullscreen);
     return () => document.removeEventListener('fullscreenchange', onFullscreen);
   }, []);
-  const builds = useMemo(() => loadBuilds(props.profileId, catalogue, starters.kitchen), [props.profileId, saved]);
+  const builds = useMemo(() => loadBuilds(props.profileId, catalogue, starters.kitchen), [props.profileId, props.savedVersion, saved]);
 
   const pictures = useMemo(() => {
     // Pictures for every part, whatever is fitted now.

@@ -5,19 +5,28 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 4173",
-    "build": "tsc -b && vite build",
+    "server": "tsx watch server/src/main.ts",
+    "start": "tsx server/src/main.ts",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p server",
+    "build": "tsc -b && tsc --noEmit -p server && vite build",
     "preview": "vite preview --port 4173",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "bench": "tsx server/bench/bench.ts"
   },
   "dependencies": {
     "@dimforge/rapier3d-deterministic-compat": "^0.19.3",
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/rate-limit": "^11.3.1",
+    "fastify": "^5.12.10",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "three": "^0.172.0"
+    "three": "^0.172.0",
+    "tsx": "^4.23.18"
   },
   "devDependencies": {
     "@testing-library/react": "^16.2.0",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.172.0",
@@ -25,6 +34,7 @@
     "jsdom": "^26.0.0",
     "typescript": "^5.7.2",
     "vite": "^6.0.7",
+    "vite-plugin-qrcode": "^0.4.1",
     "vitest": "^3.0.4"
   }
 }

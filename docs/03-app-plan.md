@@ -4,6 +4,8 @@ Written 1 January 2027, revised the same day after review. **Status: approved by
 
 **Approved additions:** the [virtual workshop](05-virtual-workshop-plan.md) adds parts, wiring and code, and replaces the robot builder in phase 1b. The [3D architecture](06-architecture-and-roadmap.md) replaces the technical choices below.
 
+**Changed 2 January 2027:** the app now has a server with accounts for adults and children, cloud save and short share links. See [09-backend.md](09-backend.md). Where this document says otherwise, that one wins.
+
 Read first: [01-current-site.md](01-current-site.md) (what exists) and [02-improved-concept.md](02-improved-concept.md) (Reality Loop).
 
 Numbers marked **(proposed)** are starting points to test, not measured facts.

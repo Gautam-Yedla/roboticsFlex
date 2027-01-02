@@ -9,7 +9,7 @@ import { catalogue } from './parts/catalogue';
 import { blankPlace, starters } from './parts/places';
 import { workshopStarters } from './parts/workshop';
 import { Viewport3D } from './scene3d/Viewport3D';
-import { MoonIcon, RedoIcon, SunIcon, UndoIcon } from './ui/icons';
+import { CloseIcon, MenuIcon, MoonIcon, RedoIcon, SunIcon, UndoIcon } from './ui/icons';
 import { BuildScreen } from './ui/build/BuildScreen';
 import { PlaceScreen } from './ui/place/PlaceScreen';
 import type { Environment } from './ui/place/constants';
@@ -34,8 +34,14 @@ import {
   loadProfiles,
   loadSavedCreations,
   saveCreation,
+  renameCreation,
+  deleteCreation,
 } from './ui/storage';
 import type { SavedCreation } from './ui/storage';
+import { api } from './api/endpoints';
+import { AccountDialog } from './ui/account/AccountDialog';
+import { useAccount } from './ui/account/useAccount';
+import { ChallengesDialog } from './ui/challenges/ChallengesDialog';
 import type { CameraMode, DepthLevel, GroupGuess, TabId } from './ui/types';
 
 export const DEFAULT_THEME: 'light' | 'dark' = 'light';
@@ -101,6 +107,7 @@ export function App() {
   }, []);
 
   const [theme, setTheme] = useState<'light' | 'dark'>(DEFAULT_THEME);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [depth, setDepth] = useState<DepthLevel>('junior');
   const [tab, setTab] = useState<TabId>('place');
   const [scene, setScene] = useState<Scene>(() =>
@@ -114,10 +121,12 @@ export function App() {
   const [undoStack, setUndoStack] = useState<Step[]>([]);
   const [redoStack, setRedoStack] = useState<Step[]>([]);
   const [profiles] = useState(() => loadProfiles());
-  const [profileId, setProfileId] = useState(() => loadProfiles()[0]?.id || 'default');
-  const [savedCreations, setSavedCreations] = useState<SavedCreation[]>(() =>
-    loadSavedCreations(loadProfiles()[0]?.id || 'default', catalogue),
-  );
+  const [localProfileId, setLocalProfileId] = useState(() => loadProfiles()[0]?.id || 'default');
+  const session = useAccount();
+  // A signed-in account is its own profile, so its work never mixes with this device's.
+  const profileId = session.account?.id ?? localProfileId;
+  const [savedCreations, setSavedCreations] = useState<SavedCreation[]>(() => loadSavedCreations(profileId, catalogue));
+  const [dialog, setDialog] = useState<'account' | 'challenges' | null>(null);
   const [cameraMode, setCameraMode] = useState<CameraMode>('top');
   const [zoom, setZoom] = useState(1);
   const [showRoomList, setShowRoomList] = useState(false);
@@ -279,8 +288,35 @@ export function App() {
     return null;
   };
 
+  /** A short link when signed in and the server answers; otherwise the scene travels inside the link. */
+  const shareHash = async () => {
+    if (session.account) {
+      try {
+        return `#share=${(await api.share(session.account.id, { scene, mode: 'run' })).code}`;
+      } catch {
+        // The long link needs no server.
+      }
+    }
+    return encodeSceneHash(scene, 'run');
+  };
+
+  const openedShare = useRef(false);
+  useEffect(() => {
+    const code = window.location.hash.match(/^#share=(.+)$/)?.[1];
+    if (!code || openedShare.current) return;
+    openedShare.current = true;
+    api.shared(code).then(
+      (shared) => setSceneInputError(loadText(JSON.stringify(shared.scene))),
+      () => setSceneInputError(TEXT.labels.badShareLink),
+    );
+  }, []);
+
+  useEffect(() => {
+    setSavedCreations(loadSavedCreations(profileId, catalogue));
+  }, [profileId, session.version]);
+
   const copyLink = async () => {
-    window.location.hash = encodeSceneHash(scene, 'run');
+    window.location.hash = await shareHash();
     try {
       await navigator.clipboard.writeText(window.location.href);
       return TEXT.labels.shareCopied;
@@ -503,54 +539,12 @@ export function App() {
 
   return (
     <div className="app-shell" data-theme={theme}>
-      <header className="topbar">
-        <div className="topbar-left">
-          <span className="brand-wordmark">
-            Robotics<span>Flex</span>
-          </span>
-          <nav className="topbar-nav" aria-label="Primary navigation">
-            <span className="nav-pill-active">Simulator</span>
-            <span className="nav-later-item" aria-disabled="true" title="Planned for a later phase">
-              Learn <span className="later-badge">{TEXT.labels.laterBadge}</span>
-            </span>
-            <span className="nav-later-item" aria-disabled="true" title="Planned for a later phase">
-              Challenges <span className="later-badge">{TEXT.labels.laterBadge}</span>
-            </span>
-            <span className="nav-later-item" aria-disabled="true" title="Planned for a later phase">
-              Projects <span className="later-badge">{TEXT.labels.laterBadge}</span>
-            </span>
-          </nav>
-        </div>
+      <header className={`topbar ${mobileNavOpen ? 'menu-open' : ''}`}>
+        <span className="brand-wordmark">
+          Robotics<span>Flex</span>
+        </span>
 
-        <div className="topbar-right">
-          <div className="topbar-control">
-            <label htmlFor="depth-select">{TEXT.labels.whoIsPlaying}</label>
-            <select
-              id="depth-select"
-              value={depth}
-              onChange={(e) => setDepth(e.target.value as DepthLevel)}
-            >
-              {Object.entries(TEXT.depths).map(([k, v]) => (
-                <option key={k} value={k}>{v.label}</option>
-              ))}
-            </select>
-          </div>
-          <div className="topbar-control">
-            <label htmlFor="profile-select">{TEXT.labels.profileLabel}</label>
-            <select
-              id="profile-select"
-              value={profileId}
-              onChange={(e) => {
-                setProfileId(e.target.value);
-                setSavedCreations(loadSavedCreations(e.target.value, catalogue));
-              }}
-            >
-              {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
-          </div>
-          <span className="nav-later-item" aria-disabled="true" title="Account sign-in is planned for a later phase">
-            Sign in <span className="later-badge">{TEXT.labels.laterBadge}</span>
-          </span>
+        <div className="topbar-end">
           <button
             type="button"
             className="topbar-theme-btn icon-btn"
@@ -560,10 +554,75 @@ export function App() {
           >
             {theme === 'light' ? <MoonIcon /> : <SunIcon />}
           </button>
+          <button
+            type="button"
+            className="topbar-menu-btn icon-btn"
+            aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileNavOpen}
+            aria-controls="topbar-collapse"
+            onClick={() => setMobileNavOpen((v) => !v)}
+          >
+            {mobileNavOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
+
+        <div id="topbar-collapse" className="topbar-collapse">
+          <nav className="topbar-nav" aria-label="Primary navigation">
+            <span className="nav-pill-active">Simulator</span>
+            <span className="nav-later-item" aria-disabled="true" title="Planned for a later phase">
+              Learn <span className="later-badge">{TEXT.labels.laterBadge}</span>
+            </span>
+            <button type="button" className="topbar-account" onClick={() => { setDialog('challenges'); setMobileNavOpen(false); }}>
+              {TEXT.challenges.title}
+            </button>
+            <span className="nav-later-item" aria-disabled="true" title="Planned for a later phase">
+              Projects <span className="later-badge">{TEXT.labels.laterBadge}</span>
+            </span>
+          </nav>
+
+          <div className="topbar-right">
+            <div className="topbar-control">
+              <label htmlFor="depth-select">{TEXT.labels.whoIsPlaying}</label>
+              <select
+                id="depth-select"
+                value={depth}
+                onChange={(e) => setDepth(e.target.value as DepthLevel)}
+              >
+                {Object.entries(TEXT.depths).map(([k, v]) => (
+                  <option key={k} value={k}>{v.label}</option>
+                ))}
+              </select>
+            </div>
+            {!session.account && (
+              <div className="topbar-control">
+                <label htmlFor="profile-select">{TEXT.labels.profileLabel}</label>
+                <select id="profile-select" value={localProfileId} onChange={(e) => setLocalProfileId(e.target.value)}>
+                  {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                </select>
+              </div>
+            )}
+            <button type="button" className="topbar-account" onClick={() => { setDialog('account'); setMobileNavOpen(false); }}>
+              {session.account?.nickname ?? TEXT.account.open}
+            </button>
+          </div>
         </div>
       </header>
 
       <div className="safety-strip">{TEXT.app.safetyNotice}</div>
+
+      {dialog === 'account' && (
+        <AccountDialog session={session} localProfileId={localProfileId} onClose={() => setDialog(null)} />
+      )}
+      {dialog === 'challenges' && (
+        <ChallengesDialog
+          onClose={() => setDialog(null)}
+          onOpen={(next) => {
+            setSceneInputError(loadText(JSON.stringify(next)));
+            setTab('place');
+            setDialog(null);
+          }}
+        />
+      )}
 
       <nav className="stepbar-desktop" aria-label="Workflow steps">
         <div className="stepbar-pills">
@@ -646,6 +705,8 @@ export function App() {
             onContinue={saveAndContinue}
             onLoadText={loadText}
             onOpenSaved={openScene}
+            onRenameSaved={(id, title) => { renameCreation(id, title); setSavedCreations(loadSavedCreations(profileId, catalogue)); }}
+            onDeleteSaved={(id) => { deleteCreation(id); setSavedCreations(loadSavedCreations(profileId, catalogue)); }}
             onCopyLink={copyLink}
             unfinished={Boolean(draft)}
             canUndo={undoStack.length > 0}
@@ -663,6 +724,7 @@ export function App() {
             draft={draft}
             robotInfo={check.robot}
             profileId={profileId}
+            savedVersion={session.version}
             banners={renderStatusBanners()}
             onChange={commitScene}
             onStartEmpty={startEmpty}
@@ -700,6 +762,7 @@ export function App() {
             warnings={check.warnings}
             issues={check.issues}
             profileId={profileId}
+            savedVersion={session.version}
             banners={renderStatusBanners()}
             installResult={installResult}
             onChange={commitScene}

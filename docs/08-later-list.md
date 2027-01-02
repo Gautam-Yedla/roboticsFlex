@@ -9,9 +9,11 @@ Update this file when an item is answered, started or finished.
 | Event triggers and "Add condition" | What should be able to happen during a run? Example: the robot reaches a zone, then a gate opens |
 | Lighting | What should it change for the child? |
 | Physics mode | What is the second mode? |
-| Learn, Challenges, Library | Who writes the content? |
+| Learn, Library | Who writes the content? (Challenges is built from the ready-made places and missions) |
 | Projects | What is a project, compared with a saved place? |
-| Sign in and notifications | A server and hosting: do you want one? |
+| Notifications | What should they tell the user? (Sign in is built) |
+| Hosting the server | Where, and after a privacy review (see [09-backend.md](09-backend.md)) |
+| Challenge links | Should the app offer "challenge a friend" after a pass? |
 | Two side buttons in the Wiring mock-up (cube and gear icons) | What should each do? |
 | Rules mock-up: naming a node, and the small overview map | Names are free text, which shared scenes do not carry today: should they? |
 
