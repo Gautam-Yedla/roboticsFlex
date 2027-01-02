@@ -61,6 +61,12 @@
   .place-screen .place-zoom button.icon-btn { flex: 1 1 0; width: auto; }
   .place-bottom { order: 2; }
   .place-conditions button:last-child { grid-column: 1 / -1; }
+  .place-stage:fullscreen { position: relative; height: 100dvh; width: 100vw; border-radius: 0; overflow: hidden; background: var(--view); display: block; }
+  .place-stage:fullscreen .place-canvas { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+  .place-stage:fullscreen .place-top, .place-stage:fullscreen .place-bottom { position: absolute; left: 8px; right: 8px; width: auto; pointer-events: none; }
+  .place-stage:fullscreen .place-top { top: max(8px, env(safe-area-inset-top)); }
+  .place-stage:fullscreen .place-bottom { bottom: max(8px, env(safe-area-inset-bottom)); }
+  .place-stage:fullscreen .place-top-right { width: 100%; }
 }
 .place-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow: auto; }
 

@@ -67,7 +67,8 @@
 .wiring-screen .wiring-pins button.used { border-color: var(--ok); background: var(--oks); }
 .wiring-screen .wiring-pins button.on { border: 2px solid var(--acc); background: var(--accsoft); }
 .wiring-wires { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow: auto; }
-.wiring-wires li { display: flex; align-items: center; gap: 4px; font-size: 12px; border-bottom: 1px solid var(--line); }
+.wiring-wires li { display: flex; align-items: center; gap: 4px; padding: 4px 6px 4px 0; font-size: 12px; border-bottom: 1px solid var(--line); }
+.wiring-wires li button { min-height: 32px; min-width: 32px; padding: 0 8px; }
 .wiring-wires li > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: ui-monospace, monospace; }
 .wiring-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .wiring-table th, .wiring-table td { text-align: left; padding: 3px 4px; border-bottom: 1px solid var(--line); }
@@ -79,12 +80,28 @@
   .wiring-right { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
 }
 @media (max-width: 760px) {
+  .wiring-head { gap: 6px; }
+  .wiring-head h2 { font-size: 22px; }
+  .wiring-exercise { flex: 1 1 100%; justify-content: space-between; }
+  .wiring-exercise select { flex: 1; max-width: 70%; min-height: 38px; }
+  .wiring-head button.primary { flex-basis: 100%; min-height: 36px; font-size: 13px; }
   .wiring-grid { grid-template-columns: minmax(0, 1fr); }
   .wiring-mid { order: -1; }
   .wiring-stage, .wiring-stage.flat { height: auto; overflow: visible; border: 0; background: none; display: flex; flex-direction: column; gap: 6px; }
-  .wiring-canvas { position: relative; height: 320px; border-radius: 14px; overflow: hidden; }
-  .wiring-top, .wiring-bottom, .wiring-top-right { position: static; pointer-events: auto; }
+  .wiring-canvas { position: relative; height: 280px; border-radius: 14px; overflow: hidden; }
+  .wiring-top, .wiring-bottom, .wiring-top-right { position: static; pointer-events: auto; width: 100%; }
+  .wiring-top, .wiring-bottom { flex-direction: column; align-items: stretch; gap: 6px; }
+  .wiring-top-right { justify-content: space-between; }
+  .wiring-toolbar, .wiring-views, .wiring-zoom { width: 100%; justify-content: space-between; }
+  .wiring-screen .wiring-toolbar button, .wiring-screen .wiring-views button { flex: 1 1 auto; padding: 0 7px; }
+  .wiring-screen .wiring-zoom button.icon-btn { flex: 1 1 0; width: auto; }
   .wiring-bottom { order: 2; }
   .wiring-schematic { position: static; max-height: 460px; overflow: auto; }
-  .wiring-schematic svg { width: 620px; height: auto; }
+  .wiring-schematic svg { width: 100%; height: auto; }
+  .wiring-stage:fullscreen, .wiring-stage.flat:fullscreen { position: relative; height: 100dvh; width: 100vw; border-radius: 0; overflow: hidden; background: var(--view); display: block; }
+  .wiring-stage:fullscreen .wiring-canvas { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+  .wiring-stage:fullscreen .wiring-top, .wiring-stage:fullscreen .wiring-bottom { position: absolute; left: 8px; right: 8px; width: auto; pointer-events: none; }
+  .wiring-stage:fullscreen .wiring-top { top: max(8px, env(safe-area-inset-top)); }
+  .wiring-stage:fullscreen .wiring-bottom { bottom: max(8px, env(safe-area-inset-bottom)); }
+  .wiring-stage.flat:fullscreen .wiring-schematic { position: absolute; inset: 54px 0 48px; max-height: none; }
 }

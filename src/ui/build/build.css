@@ -28,11 +28,11 @@
 .build-screen button.build-step { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; font-size: 12px; }
 .build-tick { position: absolute; top: 4px; left: 4px; z-index: 1; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 12px; line-height: 18px; }
 .build-tick.done { background: var(--oks); color: var(--ok); border-color: var(--ok); }
-.build-screen button.build-step-remove { position: absolute; top: 4px; right: 4px; z-index: 1; width: 20px; height: 20px; min-height: 20px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--mute); font-size: 11px; line-height: 1; display: grid; place-items: center; }
+.build-screen button.build-step-remove { position: absolute; top: 4px; right: 4px; z-index: 1; width: 20px; min-width: 20px; height: 20px; min-height: 20px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--mute); font-size: 11px; line-height: 1; display: grid; place-items: center; }
 .build-screen button.build-step-remove:hover { color: var(--bad); border-color: var(--bad); background: var(--bads); }
 .build-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .build-table th, .build-table td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); }
-.build-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.build-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; align-items: end; }
 .build-facts.three { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
 .build-facts > span { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; color: var(--mute); }
 .build-facts strong { font-size: 14px; color: var(--ink); }
@@ -54,14 +54,28 @@
   .build-right { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
 }
 @media (max-width: 760px) {
+  .build-head { gap: 6px; }
+  .build-head h2 { font-size: 22px; }
+  .build-head button.primary { flex-basis: 100%; min-height: 36px; font-size: 13px; }
   .build-grid { grid-template-columns: minmax(0, 1fr); }
   .build-mid { order: -1; }
   .build-stage { height: auto; overflow: visible; border: 0; background: none; display: flex; flex-direction: column; gap: 6px; }
-  .build-canvas { position: static; height: 320px; border-radius: 14px; overflow: hidden; }
-  .build-top, .build-bottom, .build-top-right { position: static; pointer-events: auto; }
+  .build-canvas { position: static; height: 280px; border-radius: 14px; overflow: hidden; }
+  .build-top, .build-bottom, .build-top-right { position: static; pointer-events: auto; width: 100%; }
+  .build-top, .build-bottom { flex-direction: column; align-items: stretch; gap: 6px; }
+  .build-top-right { justify-content: space-between; }
+  .build-tools, .build-views, .build-zoom { width: 100%; justify-content: space-between; }
+  .build-screen .build-tools button, .build-screen .build-views button { flex: 1 1 0; padding: 0 6px; }
+  .build-screen .build-zoom button.icon-btn { flex: 1 1 0; width: auto; }
   .build-bottom { order: 2; }
-  .build-settings { position: static; }
+  .build-settings { position: static; width: 100%; justify-content: space-between; }
   .build-cards { max-height: none; overflow: visible; }
+  .build-stage:fullscreen { position: relative; height: 100dvh; width: 100vw; border-radius: 0; overflow: hidden; background: var(--view); display: block; }
+  .build-stage:fullscreen .build-canvas { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+  .build-stage:fullscreen .build-top, .build-stage:fullscreen .build-bottom { position: absolute; left: 8px; right: 8px; width: auto; pointer-events: none; }
+  .build-stage:fullscreen .build-top { top: max(8px, env(safe-area-inset-top)); }
+  .build-stage:fullscreen .build-bottom { bottom: max(8px, env(safe-area-inset-bottom)); }
+  .build-stage:fullscreen .build-settings { position: absolute; top: calc(max(8px, env(safe-area-inset-top)) + 92px); left: 8px; right: 8px; width: auto; }
 }
 .build-saved { flex: 1; min-width: 0; padding: 0 8px; font-size: 13px; }
 .build-screen .build-row button { padding: 0 10px; font-size: 13px; }
