@@ -2,9 +2,10 @@
 
 import { randomInt } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
-import { SHARE_CODE_PATTERN } from '../../../shared/contract';
+import { SHARE_CODE_PATTERN, SHARE_QUOTA } from '../../../shared/contract';
 import type { ShareRequest } from '../../../shared/contract';
 import { sceneFingerprint } from '../../../src/engine/scene';
+import type { Config } from '../config';
 import { notFound } from '../errors';
 import type { Sessions } from './auth';
 import { checkedScene } from './scenes';
@@ -14,10 +15,12 @@ import type { SharesRepository } from './shares.repository';
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode = () => Array.from({ length: 8 }, () => ALPHABET[randomInt(ALPHABET.length)]).join('');
 
-export function shareRoutes(app: FastifyInstance, shares: SharesRepository, sessions: Sessions): void {
+export function shareRoutes(app: FastifyInstance, shares: SharesRepository, sessions: Sessions, config: Config): void {
   app.post<{ Body: ShareRequest }>(
     '/shares',
     {
+      // Each new link stores a scene, so making them is limited more tightly than reading.
+      config: { rateLimit: { max: config.rateLimit.sensitive, timeWindow: '1 minute' } },
       schema: {
         body: {
           type: 'object', additionalProperties: false, required: ['scene', 'mode'],
@@ -35,7 +38,7 @@ export function shareRoutes(app: FastifyInstance, shares: SharesRepository, sess
       let code = shares.codeFor(account.id, mode, fingerprint);
       if (!code) {
         code = newCode();
-        shares.insert({ code, accountId: account.id, mode, fingerprint, scene: JSON.stringify(scene) });
+        shares.add({ code, accountId: account.id, mode, fingerprint, scene: JSON.stringify(scene) }, SHARE_QUOTA);
         reply.code(201);
       }
       return { code };

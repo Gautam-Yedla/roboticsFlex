@@ -32,7 +32,7 @@ let second = memoryStorage();
 const use = (device: ReturnType<typeof memoryStorage>) => vi.stubGlobal('localStorage', device);
 
 beforeEach(async () => {
-  app = await buildApp({ ...defaultConfig, databasePath: ':memory:', log: false, rateLimit: { general: 5000, auth: 100 } });
+  app = await buildApp({ ...defaultConfig, databasePath: ':memory:', log: false, rateLimit: { general: 5000, sensitive: 100 } });
   cookie = '';
   online = true;
   first = memoryStorage();

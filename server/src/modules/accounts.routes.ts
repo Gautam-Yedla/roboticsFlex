@@ -25,7 +25,7 @@ interface Deps {
 }
 
 export function accountRoutes(app: FastifyInstance, { accounts, library, shares, sessions, config }: Deps): void {
-  const limited = { config: { rateLimit: { max: config.rateLimit.auth, timeWindow: '1 minute' } } };
+  const limited = { config: { rateLimit: { max: config.rateLimit.sensitive, timeWindow: '1 minute' } } };
   // Checked when no account matches, so a wrong name takes as long to refuse as a wrong password.
   const decoy = hashPassword(randomUUID());
 

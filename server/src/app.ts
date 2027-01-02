@@ -73,7 +73,7 @@ export async function buildApp(config: Config) {
       });
       accountRoutes(api, { accounts, library, shares, sessions, config });
       libraryRoutes(api, library, sessions);
-      shareRoutes(api, shares, sessions);
+      shareRoutes(api, shares, sessions, config);
       contentRoutes(api);
     },
     { prefix: API_PREFIX },

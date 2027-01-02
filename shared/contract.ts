@@ -46,6 +46,9 @@ export type LibraryKind = (typeof LIBRARY_KINDS)[number];
 export const LIBRARY_QUOTA: Record<LibraryKind, number> = { creations: 200, builds: 200, runs: 500 };
 
 /** Item ids start with the time they were made, so sorting by id sorts by age. */
+/** The most short links one account keeps. A newer link replaces the oldest. */
+export const SHARE_QUOTA = 100;
+
 export const ITEM_ID_PATTERN = '^[A-Za-z0-9-]{1,64}$';
 
 export interface CreationData { title: string; savedAt: string; scene: unknown }

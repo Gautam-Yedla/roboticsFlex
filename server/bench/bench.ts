@@ -12,7 +12,7 @@ const ROUNDS = 100;
 
 const folder = mkdtempSync(join(tmpdir(), 'rf-bench-'));
 const app = await buildApp({
-  ...defaultConfig, databasePath: join(folder, 'bench.db'), log: false, rateLimit: { general: 1e9, auth: 1e9 },
+  ...defaultConfig, databasePath: join(folder, 'bench.db'), log: false, rateLimit: { general: 1e9, sensitive: 1e9 },
 });
 const base = `${await app.listen({ host: '127.0.0.1', port: 0 })}/api/v1`;
 let cookie = '';

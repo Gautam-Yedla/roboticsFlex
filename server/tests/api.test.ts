@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { CONSENT_VERSION, LIBRARY_QUOTA } from '../../shared/contract';
+import { CONSENT_VERSION, LIBRARY_QUOTA, SHARE_QUOTA } from '../../shared/contract';
 import { starters } from '../../src/parts/places';
 import { buildApp } from '../src/app';
 import { defaultConfig } from '../src/config';
@@ -8,7 +8,7 @@ import { defaultConfig } from '../src/config';
 type App = Awaited<ReturnType<typeof buildApp>>;
 let app: App;
 
-const testConfig = (auth = 1000) => ({ ...defaultConfig, databasePath: ':memory:', log: false, rateLimit: { general: 5000, auth } });
+const testConfig = (auth = 1000) => ({ ...defaultConfig, databasePath: ':memory:', log: false, rateLimit: { general: 5000, sensitive: auth } });
 
 beforeEach(async () => {
   app = await buildApp(testConfig());
@@ -190,6 +190,30 @@ describe('changes, one item and renaming', () => {
     await call('DELETE', '/library/creations/1-a', undefined, me);
     expect((await call('PUT', '/library/creations/1-a', creation, me)).json().error.code).toBe('DELETED');
     expect((await call('GET', '/library/creations/1-a', undefined, me)).statusCode).toBe(404);
+  });
+});
+
+describe('limits on what an account can store', () => {
+  it('keeps no marker for an id it never had, and only the newest markers', async () => {
+    const me = await adult();
+    await call('DELETE', '/library/builds/made-up', undefined, me);
+    expect((await call('GET', '/library/builds', undefined, me)).json()).toEqual([]);
+    const build = { title: 'Robot', robot: starters.kitchen.robot };
+    for (let i = 0; i <= LIBRARY_QUOTA.builds; i++) {
+      await call('PUT', `/library/builds/${1000 + i}`, build, me);
+      await call('DELETE', `/library/builds/${1000 + i}`, undefined, me);
+    }
+    expect((await call('GET', '/library/builds', undefined, me)).json()).toHaveLength(LIBRARY_QUOTA.builds);
+  });
+
+  it('drops the oldest share link when an account has too many', async () => {
+    const me = await adult();
+    const codes: string[] = [];
+    for (let seed = 1; seed <= SHARE_QUOTA + 1; seed++) {
+      codes.push((await call('POST', '/shares', { scene: { ...starters.kitchen, seed }, mode: 'run' }, me)).json().code);
+    }
+    expect((await call('GET', `/shares/${codes[0]}`)).statusCode).toBe(404);
+    expect((await call('GET', `/shares/${codes[1]}`)).statusCode).toBe(200);
   });
 });
 

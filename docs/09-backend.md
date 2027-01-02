@@ -64,7 +64,7 @@ The browser stays the working store. Each saved item gets an id; only a saved pl
 
 If an item is deleted, an older one still in the account is not fetched back into the device's shorter list until the next sign-in.
 
-Limits: the device keeps 20 places, 20 robots and 200 runs; the account keeps the newest 200, 200 and 500.
+Limits: the device keeps 20 places, 20 robots and 200 runs; the account keeps the newest 200, 200 and 500, the same number of delete markers, and 100 share links (the oldest stops working when a new one is made). Making links is limited to 20 a minute.
 
 ## Speed
 

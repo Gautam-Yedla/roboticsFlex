@@ -57,12 +57,20 @@ export function libraryRepository(db: Database) {
           .run(JSON.stringify(data), nextSeq(accountId), accountId, kind, id);
       });
     },
-    markDeleted(accountId: string, kind: LibraryKind, id: string): void {
+    /**
+     * Leaves a marker in place of an item the account holds; anything else is ignored, so made-up ids
+     * take no space. Only the `keep` most recent markers stay.
+     */
+    markDeleted(accountId: string, kind: LibraryKind, id: string, keep: number): void {
+      const found = find(accountId, kind, id);
+      if (!found || found.deleted) return;
       transaction(db, () => {
+        db.prepare('UPDATE library_items SET data = NULL, seq = ? WHERE account_id = ? AND kind = ? AND id = ?')
+          .run(nextSeq(accountId), accountId, kind, id);
         db.prepare(
-          `INSERT INTO library_items (account_id, kind, id, data, seq) VALUES (?, ?, ?, NULL, ?)
-           ON CONFLICT (account_id, kind, id) DO UPDATE SET data = NULL, seq = excluded.seq`,
-        ).run(accountId, kind, id, nextSeq(accountId));
+          `DELETE FROM library_items WHERE account_id = ? AND kind = ? AND data IS NULL AND id NOT IN
+           (SELECT id FROM library_items WHERE account_id = ? AND kind = ? AND data IS NULL ORDER BY seq DESC LIMIT ?)`,
+        ).run(accountId, kind, accountId, kind, keep);
       });
     },
   };

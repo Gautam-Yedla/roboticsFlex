@@ -84,7 +84,7 @@ export function libraryRoutes(app: FastifyInstance, library: LibraryRepository, 
     );
 
     app.delete<{ Params: { id: string } }>(`${path}/:id`, { schema: { params } }, async (request, reply) => {
-      library.markDeleted(sessions.current(request).id, kind, request.params.id);
+      library.markDeleted(sessions.current(request).id, kind, request.params.id, LIBRARY_QUOTA[kind]);
       return reply.code(204).send();
     });
   }
